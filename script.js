@@ -38,6 +38,8 @@ const [ageLabelDiv, ageInputDiv] = createField({
   labelText: "Berapa umur anda?",
 });
 
+form.append(nameLabelDiv, nameInputDiv, ageLabelDiv, ageInputDiv);
+
 function createInlineGroup({
   role,
   labelId,
@@ -84,15 +86,42 @@ const smokerGroup = createInlineGroup({
   ],
 });
 
+form.append(genderGroup, smokerGroup);
 
-form.append(
-  nameLabelDiv,
-  nameInputDiv,
-  ageLabelDiv,
-  ageInputDiv,
-  genderGroup,
-  smokerGroup,
-);
+function createCheckboxGroup({ labelId, labelText, name, options }) {
+  const group = createEl("div", { role: "group", "aria-labelledby": labelId });
+  const groupLabel = createEl("div", { id: labelId }, labelText);
+  group.appendChild(groupLabel);
+
+  options.forEach(({ id, value, label }) => {
+    const row = createEl("div");
+    const input = createEl("input", { type: "checkbox", id, name, value });
+    const inputLabel = createEl("label", { for: id }, label);
+    row.append(input, inputLabel);
+    group.appendChild(row);
+  });
+
+  return group;
+}
+
+const ciggarGroup = createCheckboxGroup({
+  labelId: "ciggar-group-label",
+  labelText: "Jika anda perokok, rokok apa yang anda pernah coba?",
+  name: "ciggar",
+  options: [
+    { id: "ciggar-gg", value: "ciggar-gg", label: "Gudang Garam Filter" },
+    { id: "ciggar-ls", value: "ciggar-ls", label: "Lucky Strike" },
+    { id: "ciggar-mb", value: "ciggar-mb", label: "Marlboro" },
+    { id: "ciggar-es", value: "ciggar-es", label: "Esse" },
+  ],
+});
+form.append(ciggarGroup);
+
+const actionsDiv = createEl("div");
+const submitBtn = createEl("button", { type: "submit" }, "Submit");
+const resetBtn = createEl("button", { type: "reset" }, "Reset");
+actionsDiv.append(submitBtn, resetBtn);
+form.append(actionsDiv);
 
 container.appendChild(form);
 document.body.prepend(heading, container);
