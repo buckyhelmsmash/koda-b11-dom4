@@ -38,7 +38,61 @@ const [ageLabelDiv, ageInputDiv] = createField({
   labelText: "Berapa umur anda?",
 });
 
-form.append(nameLabelDiv, nameInputDiv, ageLabelDiv, ageInputDiv);
+function createInlineGroup({
+  role,
+  labelId,
+  labelText,
+  inputType,
+  name,
+  options,
+}) {
+  const group = createEl("div", { role, "aria-labelledby": labelId });
+  const groupLabel = createEl("div", { id: labelId }, labelText);
+  const row = createEl("div");
+
+  options.forEach(({ id, value, label }) => {
+    const input = createEl("input", { type: inputType, id, name, value });
+    const inputLabel = createEl("label", { for: id }, label);
+    row.append(input, inputLabel);
+  });
+
+  group.append(groupLabel, row);
+  return group;
+}
+
+const genderGroup = createInlineGroup({
+  role: "radiogroup",
+  labelId: "gender-group-label",
+  labelText: "Apa jenis kelamin anda?",
+  inputType: "radio",
+  name: "gender",
+  options: [
+    { id: "gender-male", value: "male", label: "Laki-laki" },
+    { id: "gender-female", value: "female", label: "Perempuan" },
+  ],
+});
+
+const smokerGroup = createInlineGroup({
+  role: "radiogroup",
+  labelId: "smoker-group-label",
+  labelText: "Apa anda perokok?",
+  inputType: "radio",
+  name: "smoker",
+  options: [
+    { id: "smoker-yes", value: "yes", label: "Ya" },
+    { id: "smoker-no", value: "no", label: "Tidak" },
+  ],
+});
+
+
+form.append(
+  nameLabelDiv,
+  nameInputDiv,
+  ageLabelDiv,
+  ageInputDiv,
+  genderGroup,
+  smokerGroup,
+);
 
 container.appendChild(form);
 document.body.prepend(heading, container);
